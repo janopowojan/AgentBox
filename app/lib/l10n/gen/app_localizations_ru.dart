@@ -2590,13 +2590,15 @@ class L10nRu extends L10n {
   String get agentsCliCenterTitle => 'Центр версий и блокировки CLI';
 
   @override
-  String get agentsCliCenterSubtitle => 'Проверить и обновить agy / mcode / dsh / pi, управлять блокировкой автообновления Antigravity и откатом';
+  String get agentsCliCenterSubtitle =>
+      'Проверить и обновить agy / mcode / dsh / pi, управлять блокировкой автообновления Antigravity и откатом';
 
   @override
   String get agentsUsageStatsTitle => 'Статистика использования всех агентов';
 
   @override
-  String get agentsUsageStatsSubtitle => 'Токены за сегодня / 7 дней / всего, скорость вывода, шаги и распределение по агентам';
+  String get agentsUsageStatsSubtitle =>
+      'Токены за сегодня / 7 дней / всего, скорость вывода, шаги и распределение по агентам';
 
   @override
   String get agentUsageLedgerTitle => 'Общая статистика всех агентов';
@@ -2605,7 +2607,8 @@ class L10nRu extends L10n {
   String get agentUsageLedgerClearTitle => 'Очистить общую статистику использования';
 
   @override
-  String get agentUsageLedgerClearBody => 'Будут очищены сегодняшняя, за 7 дней и вся историческая статистика нескольких агентов на этом устройстве. Чаты и настройки агентов не затронуты.';
+  String get agentUsageLedgerClearBody =>
+      'Будут очищены сегодняшняя, за 7 дней и вся историческая статистика нескольких агентов на этом устройстве. Чаты и настройки агентов не затронуты.';
 
   @override
   String get agentUsageLedgerCleared => 'Очистить';
@@ -2630,7 +2633,8 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get agentUsageLedgerUnavailable => 'На этом хосте ещё не включён постоянный журнал использования (запись начнётся после перезапуска движка или обновления хоста).';
+  String get agentUsageLedgerUnavailable =>
+      'На этом хосте ещё не включён постоянный журнал использования (запись начнётся после перезапуска движка или обновления хоста).';
 
   @override
   String agentUsageLedgerTurns(int turns) {
@@ -2680,7 +2684,8 @@ class L10nRu extends L10n {
   String get agentUsagePeriodAllTime => 'Всего';
 
   @override
-  String get agentUsageTodayEmpty => 'Сегодня использования пока нет; оно начнёт накапливаться после любого завершённого хода агента.';
+  String get agentUsageTodayEmpty =>
+      'Сегодня использования пока нет; оно начнёт накапливаться после любого завершённого хода агента.';
 
   @override
   String get agentUsageEmpty => 'Использования пока нет; статистика начнётся после любого завершённого хода агента.';
@@ -2737,7 +2742,8 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get agentCliLockOn => 'Блокировка обновлений Antigravity включена (AGY_CLI_DISABLE_AUTO_UPDATE=1) — тихие автообновления не сломают совместимость';
+  String get agentCliLockOn =>
+      'Блокировка обновлений Antigravity включена (AGY_CLI_DISABLE_AUTO_UPDATE=1) — тихие автообновления не сломают совместимость';
 
   @override
   String get agentCliLockOff => 'Antigravity теперь может обновляться автоматически по мере необходимости';
@@ -2809,7 +2815,8 @@ class L10nRu extends L10n {
   String get agentCliLockTitle => 'Заблокировать автообновления Antigravity';
 
   @override
-  String get agentCliLockSubtitle => 'Постоянно устанавливает AGY_CLI_DISABLE_AUTO_UPDATE=1; обновление только при ручном нажатии';
+  String get agentCliLockSubtitle =>
+      'Постоянно устанавливает AGY_CLI_DISABLE_AUTO_UPDATE=1; обновление только при ручном нажатии';
 
   @override
   String get agentCliChecking => 'Проверка…';

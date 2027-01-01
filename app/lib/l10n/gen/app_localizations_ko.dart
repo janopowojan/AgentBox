@@ -2432,7 +2432,8 @@ class L10nKo extends L10n {
   String get agentUsageLedgerClearTitle => '누적 사용량 통계 지우기';
 
   @override
-  String get agentUsageLedgerClearBody => '이 기기에 저장된 오늘·최근 7일·과거의 다중 Agent 사용량 통계를 모두 지웁니다. 대화 기록과 Agent 설정에는 영향이 없습니다.';
+  String get agentUsageLedgerClearBody =>
+      '이 기기에 저장된 오늘·최근 7일·과거의 다중 Agent 사용량 통계를 모두 지웁니다. 대화 기록과 Agent 설정에는 영향이 없습니다.';
 
   @override
   String get agentUsageLedgerCleared => '지우기';
@@ -2564,7 +2565,8 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentCliLockOn => 'Antigravity 업데이트 잠금이 켜졌습니다(AGY_CLI_DISABLE_AUTO_UPDATE=1). 조용한 자동 업데이트로 호환성이 깨지는 것을 방지합니다';
+  String get agentCliLockOn =>
+      'Antigravity 업데이트 잠금이 켜졌습니다(AGY_CLI_DISABLE_AUTO_UPDATE=1). 조용한 자동 업데이트로 호환성이 깨지는 것을 방지합니다';
 
   @override
   String get agentCliLockOff => 'Antigravity가 필요할 때 자동 업데이트하도록 허용했습니다';

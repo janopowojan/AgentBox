@@ -2492,7 +2492,7 @@ class L10nEn extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '\$count agents have updates available',
+      other: '$count agents have updates available',
       one: '1 agent has an update available',
     );
     return '$_temp0';
@@ -2508,7 +2508,8 @@ class L10nEn extends L10n {
   String get agentsCliCenterTitle => 'CLI version & update-lock center';
 
   @override
-  String get agentsCliCenterSubtitle => 'Batch-check and upgrade agy / mcode / dsh / pi, and control Antigravity auto-update locking and rollback';
+  String get agentsCliCenterSubtitle =>
+      'Batch-check and upgrade agy / mcode / dsh / pi, and control Antigravity auto-update locking and rollback';
 
   @override
   String get agentsUsageStatsTitle => 'All-agent usage stats';
@@ -2523,7 +2524,8 @@ class L10nEn extends L10n {
   String get agentUsageLedgerClearTitle => 'Clear cumulative usage stats';
 
   @override
-  String get agentUsageLedgerClearBody => 'This clears today\'s, the last 7 days\', and all historical multi-agent usage stats stored on this device. Chats and agent settings are unaffected.';
+  String get agentUsageLedgerClearBody =>
+      'This clears today\'s, the last 7 days\', and all historical multi-agent usage stats stored on this device. Chats and agent settings are unaffected.';
 
   @override
   String get agentUsageLedgerCleared => 'Clear';
@@ -2548,27 +2550,18 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get agentUsageLedgerUnavailable => 'This host hasn\'t enabled the persistent usage ledger yet (recording starts automatically after an engine restart or host update).';
+  String get agentUsageLedgerUnavailable =>
+      'This host hasn\'t enabled the persistent usage ledger yet (recording starts automatically after an engine restart or host update).';
 
   @override
-  String agentUsageLedgerTurns(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '\$count turns',
-      one: '1 turn',
-    );
+  String agentUsageLedgerTurns(int turns) {
+    String _temp0 = intl.Intl.pluralLogic(turns, locale: localeName, other: '$turns turns', one: '1 turn');
     return '$_temp0';
   }
 
   @override
-  String agentUsageLedgerSteps(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '\$count steps',
-      one: '1 step',
-    );
+  String agentUsageLedgerSteps(int steps) {
+    String _temp0 = intl.Intl.pluralLogic(steps, locale: localeName, other: '$steps steps', one: '1 step');
     return '$_temp0';
   }
 
@@ -2597,12 +2590,7 @@ class L10nEn extends L10n {
 
   @override
   String agentUsageLedgerEstimatedTurns(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '\$count',
-      one: '1',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count', one: '1');
     return 'Includes $_temp0 estimated turn(s)';
   }
 
@@ -2616,10 +2604,12 @@ class L10nEn extends L10n {
   String get agentUsagePeriodAllTime => 'All time';
 
   @override
-  String get agentUsageTodayEmpty => 'No usage recorded today yet; it accumulates automatically once you complete any agent chat turn.';
+  String get agentUsageTodayEmpty =>
+      'No usage recorded today yet; it accumulates automatically once you complete any agent chat turn.';
 
   @override
-  String get agentUsageEmpty => 'No usage recorded yet; stats start automatically once you complete any agent chat turn.';
+  String get agentUsageEmpty =>
+      'No usage recorded yet; stats start automatically once you complete any agent chat turn.';
 
   @override
   String get agentUsageTotalTokens => 'Total tokens';
@@ -2673,7 +2663,8 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get agentCliLockOn => 'Antigravity update lock is on (AGY_CLI_DISABLE_AUTO_UPDATE=1), preventing silent auto-updates from breaking compatibility';
+  String get agentCliLockOn =>
+      'Antigravity update lock is on (AGY_CLI_DISABLE_AUTO_UPDATE=1), preventing silent auto-updates from breaking compatibility';
 
   @override
   String get agentCliLockOff => 'Antigravity may now auto-update on demand';
@@ -2745,7 +2736,8 @@ class L10nEn extends L10n {
   String get agentCliLockTitle => 'Lock Antigravity auto-updates';
 
   @override
-  String get agentCliLockSubtitle => 'Persistently sets AGY_CLI_DISABLE_AUTO_UPDATE=1; upgrades only when you tap Update manually';
+  String get agentCliLockSubtitle =>
+      'Persistently sets AGY_CLI_DISABLE_AUTO_UPDATE=1; upgrades only when you tap Update manually';
 
   @override
   String get agentCliChecking => 'Checking…';

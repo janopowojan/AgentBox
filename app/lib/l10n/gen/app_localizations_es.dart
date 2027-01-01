@@ -2533,13 +2533,15 @@ class L10nEs extends L10n {
   String get agentsCliCenterTitle => 'Centro de versiones y bloqueo de CLI';
 
   @override
-  String get agentsCliCenterSubtitle => 'Comprueba y actualiza agy / mcode / dsh / pi en lote y controla el bloqueo de autoactualización y la reversión de Antigravity';
+  String get agentsCliCenterSubtitle =>
+      'Comprueba y actualiza agy / mcode / dsh / pi en lote y controla el bloqueo de autoactualización y la reversión de Antigravity';
 
   @override
   String get agentsUsageStatsTitle => 'Estadísticas de uso de todos los agentes';
 
   @override
-  String get agentsUsageStatsSubtitle => 'Tokens de hoy / últimos 7 días / total, velocidad de salida, pasos y uso por agente';
+  String get agentsUsageStatsSubtitle =>
+      'Tokens de hoy / últimos 7 días / total, velocidad de salida, pasos y uso por agente';
 
   @override
   String get agentUsageLedgerTitle => 'Estadísticas acumuladas de todos los agentes';
@@ -2548,7 +2550,8 @@ class L10nEs extends L10n {
   String get agentUsageLedgerClearTitle => 'Borrar estadísticas de uso acumuladas';
 
   @override
-  String get agentUsageLedgerClearBody => 'Se borrarán las estadísticas de uso de hoy, los últimos 7 días y todo el historial de varios agentes guardadas en este dispositivo. No afecta a los chats ni a la configuración de agentes.';
+  String get agentUsageLedgerClearBody =>
+      'Se borrarán las estadísticas de uso de hoy, los últimos 7 días y todo el historial de varios agentes guardadas en este dispositivo. No afecta a los chats ni a la configuración de agentes.';
 
   @override
   String get agentUsageLedgerCleared => 'Borrar';
@@ -2573,7 +2576,8 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get agentUsageLedgerUnavailable => 'Este host aún no ha activado el registro de uso persistente (empezará a registrarse tras reiniciar el motor o actualizar el host).';
+  String get agentUsageLedgerUnavailable =>
+      'Este host aún no ha activado el registro de uso persistente (empezará a registrarse tras reiniciar el motor o actualizar el host).';
 
   @override
   String agentUsageLedgerTurns(int turns) {
@@ -2623,10 +2627,12 @@ class L10nEs extends L10n {
   String get agentUsagePeriodAllTime => 'Total';
 
   @override
-  String get agentUsageTodayEmpty => 'Aún no hay uso registrado hoy; se acumula automáticamente tras completar cualquier turno con un agente.';
+  String get agentUsageTodayEmpty =>
+      'Aún no hay uso registrado hoy; se acumula automáticamente tras completar cualquier turno con un agente.';
 
   @override
-  String get agentUsageEmpty => 'Aún no hay uso registrado; las estadísticas empezarán tras completar cualquier turno con un agente.';
+  String get agentUsageEmpty =>
+      'Aún no hay uso registrado; las estadísticas empezarán tras completar cualquier turno con un agente.';
 
   @override
   String get agentUsageTotalTokens => 'Tokens totales';
@@ -2680,7 +2686,8 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get agentCliLockOn => 'Bloqueo de actualizaciones de Antigravity activado (AGY_CLI_DISABLE_AUTO_UPDATE=1), para que las autoactualizaciones silenciosas no rompan la compatibilidad';
+  String get agentCliLockOn =>
+      'Bloqueo de actualizaciones de Antigravity activado (AGY_CLI_DISABLE_AUTO_UPDATE=1), para que las autoactualizaciones silenciosas no rompan la compatibilidad';
 
   @override
   String get agentCliLockOff => 'Antigravity ahora puede autoactualizarse bajo demanda';
@@ -2699,7 +2706,8 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get agentCliUpdateDone => 'Actualización completada (la versión anterior de Antigravity se guardó como copia .old)';
+  String get agentCliUpdateDone =>
+      'Actualización completada (la versión anterior de Antigravity se guardó como copia .old)';
 
   @override
   String agentCliPartialFailed(String detail) {
@@ -2752,7 +2760,8 @@ class L10nEs extends L10n {
   String get agentCliLockTitle => 'Bloquear autoactualizaciones de Antigravity';
 
   @override
-  String get agentCliLockSubtitle => 'Establece de forma persistente AGY_CLI_DISABLE_AUTO_UPDATE=1; solo se actualiza al tocar Actualizar manualmente';
+  String get agentCliLockSubtitle =>
+      'Establece de forma persistente AGY_CLI_DISABLE_AUTO_UPDATE=1; solo se actualiza al tocar Actualizar manualmente';
 
   @override
   String get agentCliChecking => 'Comprobando…';
