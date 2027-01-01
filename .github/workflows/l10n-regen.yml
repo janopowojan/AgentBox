@@ -1,0 +1,51 @@
+# Regenerates app/lib/l10n/app_*.arb + gen/ via l10n_merge.py (flutter gen-l10n)
+# and commits the result back to the branch it ran on, if anything changed.
+# Use after editing app/lib/l10n/parts/*.arb by hand on a machine without Flutter.
+name: Regenerate l10n
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: l10n-regen-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: 3.47.7
+
+jobs:
+  regen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref }}
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # No --enforce-lockfile: the committed lockfile need not resolve cleanly
+      # for gen-l10n to run; pubspec.lock is restored right after.
+      - name: Resolve dependencies for gen-l10n
+        working-directory: app
+        run: flutter pub get
+      - name: Regenerate merged ARBs and gen/ code
+        run: |
+          git checkout -- app/pubspec.lock app/pubspec.yaml 2>/dev/null || true
+          python3 app/tool/l10n_merge.py
+      - name: Commit regenerated files back
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/lib/l10n
+          if git diff --cached --quiet; then
+            echo "No l10n changes after regeneration."
+            exit 0
+          fi
+          git commit -m 'chore(l10n): regenerate app_*.arb + gen via l10n-regen workflow'
+          git push origin HEAD:${GITHUB_REF_NAME}
