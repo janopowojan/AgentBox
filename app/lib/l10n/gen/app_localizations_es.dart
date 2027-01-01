@@ -2506,6 +2506,297 @@ class L10nEs extends L10n {
   String get agentStartupUnavailable => 'No detectado actualmente';
 
   @override
+  String agentsNewVersion(String version) {
+    return 'v$version disponible';
+  }
+
+  @override
+  String get agentsCheckAllUpdates => 'Comprobar actualizaciones de todos';
+
+  @override
+  String agentsCheckUpdatesFailed(String error) {
+    return 'Error al comprobar actualizaciones: $error';
+  }
+
+  @override
+  String agentsUpdatesFound(int count) {
+    return 'Hay actualizaciones para $count agentes';
+  }
+
+  @override
+  String get agentsAllUpToDate => 'Todos los agentes instalados están actualizados';
+
+  @override
+  String get agentsContainerTerminal => 'Terminal del contenedor';
+
+  @override
+  String get agentsCliCenterTitle => 'Centro de versiones y bloqueo de CLI';
+
+  @override
+  String get agentsCliCenterSubtitle => 'Comprueba y actualiza agy / mcode / dsh / pi en lote y controla el bloqueo de autoactualización y la reversión de Antigravity';
+
+  @override
+  String get agentsUsageStatsTitle => 'Estadísticas de uso de todos los agentes';
+
+  @override
+  String get agentsUsageStatsSubtitle => 'Tokens de hoy / últimos 7 días / total, velocidad de salida, pasos y uso por agente';
+
+  @override
+  String get agentUsageLedgerTitle => 'Estadísticas acumuladas de todos los agentes';
+
+  @override
+  String get agentUsageLedgerClearTitle => 'Borrar estadísticas de uso acumuladas';
+
+  @override
+  String get agentUsageLedgerClearBody => 'Se borrarán las estadísticas de uso de hoy, los últimos 7 días y todo el historial de varios agentes guardadas en este dispositivo. No afecta a los chats ni a la configuración de agentes.';
+
+  @override
+  String get agentUsageLedgerCleared => 'Borrar';
+
+  @override
+  String agentUsageLedgerClearFailed(String error) {
+    return 'Error al borrar: $error';
+  }
+
+  @override
+  String get agentUsageLedgerRefresh => 'Actualizar estadísticas';
+
+  @override
+  String get agentUsageLedgerClearTooltip => 'Borrar estadísticas';
+
+  @override
+  String get agentUsageLedgerLoading => 'Cargando registro de uso…';
+
+  @override
+  String agentUsageLedgerLoadFailed(String error) {
+    return 'Error al leer estadísticas de uso: $error';
+  }
+
+  @override
+  String get agentUsageLedgerUnavailable => 'Este host aún no ha activado el registro de uso persistente (empezará a registrarse tras reiniciar el motor o actualizar el host).';
+
+  @override
+  String agentUsageLedgerTurns(int turns) {
+    return '$turns turnos';
+  }
+
+  @override
+  String agentUsageLedgerSteps(int steps) {
+    return '$steps pasos';
+  }
+
+  @override
+  String agentUsageLedgerChangedFiles(int count) {
+    return '$count archivos modificados';
+  }
+
+  @override
+  String agentUsageLedgerCacheHit(String rate) {
+    return 'Aciertos de caché $rate';
+  }
+
+  @override
+  String agentUsageLedgerReasoning(String tokens) {
+    return 'Razonamiento $tokens';
+  }
+
+  @override
+  String agentUsageLedgerCost(String cost) {
+    return 'Coste $cost';
+  }
+
+  @override
+  String get agentUsageLedgerLocalEstimate => 'Estimación calibrada localmente';
+
+  @override
+  String agentUsageLedgerEstimatedTurns(int count) {
+    return 'Incluye $count turnos estimados';
+  }
+
+  @override
+  String get agentUsagePeriodToday => 'Hoy';
+
+  @override
+  String get agentUsagePeriodLast7d => 'Últimos 7 días';
+
+  @override
+  String get agentUsagePeriodAllTime => 'Total';
+
+  @override
+  String get agentUsageTodayEmpty => 'Aún no hay uso registrado hoy; se acumula automáticamente tras completar cualquier turno con un agente.';
+
+  @override
+  String get agentUsageEmpty => 'Aún no hay uso registrado; las estadísticas empezarán tras completar cualquier turno con un agente.';
+
+  @override
+  String get agentUsageTotalTokens => 'Tokens totales';
+
+  @override
+  String get agentUsageTotalInput => 'Entrada total';
+
+  @override
+  String get agentUsageTotalOutput => 'Salida';
+
+  @override
+  String get agentUsagePerSecond => 'tokens/seg';
+
+  @override
+  String get agentUsageByAgent => 'Uso por agente';
+
+  @override
+  String get agentUsageTopModels => 'Modelos frecuentes';
+
+  @override
+  String agentUsageRowTurns(int turns) {
+    return '$turns turnos';
+  }
+
+  @override
+  String agentUsageRowSteps(int steps) {
+    return '$steps pasos';
+  }
+
+  @override
+  String agentUsageRowFiles(int count) {
+    return '$count archivos';
+  }
+
+  @override
+  String agentUsageRowCacheRate(String rate) {
+    return 'Caché $rate';
+  }
+
+  @override
+  String agentUsageRowCacheTokens(String tokens) {
+    return 'Caché $tokens';
+  }
+
+  @override
+  String get agentCliNotConnected => 'Sin conexión al contenedor';
+
+  @override
+  String agentCliLoadFailed(String error) {
+    return 'Error al obtener versiones: $error';
+  }
+
+  @override
+  String get agentCliLockOn => 'Bloqueo de actualizaciones de Antigravity activado (AGY_CLI_DISABLE_AUTO_UPDATE=1), para que las autoactualizaciones silenciosas no rompan la compatibilidad';
+
+  @override
+  String get agentCliLockOff => 'Antigravity ahora puede autoactualizarse bajo demanda';
+
+  @override
+  String agentCliLockFailed(String error) {
+    return 'Error al fijar el bloqueo de actualizaciones: $error';
+  }
+
+  @override
+  String get agentCliUpdatingAll => 'Actualizando los 4 CLI principales…';
+
+  @override
+  String agentCliUpdating(String agent) {
+    return 'Actualizando $agent…';
+  }
+
+  @override
+  String get agentCliUpdateDone => 'Actualización completada (la versión anterior de Antigravity se guardó como copia .old)';
+
+  @override
+  String agentCliPartialFailed(String detail) {
+    return 'Algunas actualizaciones fallaron: $detail';
+  }
+
+  @override
+  String get agentCliCheckNetwork => 'Revisa tu red';
+
+  @override
+  String agentCliUpdateFailed(String error) {
+    return 'Error al actualizar: $error';
+  }
+
+  @override
+  String get agentCliRollbackTitle => '¿Revertir Antigravity CLI?';
+
+  @override
+  String agentCliRollbackBody(String version) {
+    return 'Esto restaurará /usr/local/bin/agy a la versión guardada antes de la última actualización ($version).';
+  }
+
+  @override
+  String get agentCliRollbackOldVersion => 'versión anterior';
+
+  @override
+  String get agentCliRollbackNow => 'Revertir ahora';
+
+  @override
+  String get agentCliRollingBack => 'Revirtiendo Antigravity…';
+
+  @override
+  String get agentCliRolledBack => 'Antigravity revertido a la versión anterior';
+
+  @override
+  String agentCliRollbackFailed(String error) {
+    return 'Error al revertir: $error';
+  }
+
+  @override
+  String get agentCliCenterSheetTitle => 'Centro de versiones y actualizaciones de CLI';
+
+  @override
+  String get agentCliCheckRemote => 'Comprobar últimas versiones remotas';
+
+  @override
+  String get agentCliStatusUnavailable => 'No se pudo obtener el estado de versiones de CLI';
+
+  @override
+  String get agentCliLockTitle => 'Bloquear autoactualizaciones de Antigravity';
+
+  @override
+  String get agentCliLockSubtitle => 'Establece de forma persistente AGY_CLI_DISABLE_AUTO_UPDATE=1; solo se actualiza al tocar Actualizar manualmente';
+
+  @override
+  String get agentCliChecking => 'Comprobando…';
+
+  @override
+  String get agentCliCheckAll => 'Comprobar todo';
+
+  @override
+  String get agentCliUpdateAll => 'Actualizar todo';
+
+  @override
+  String agentCliRollbackButton(String version) {
+    return 'Revertir Antigravity a la copia anterior ($version)';
+  }
+
+  @override
+  String get agentCliNotInstalled => 'No instalado';
+
+  @override
+  String get agentCliInstalledFallback => 'Instalado';
+
+  @override
+  String agentCliCurrentVersion(String version) {
+    return 'Actual: $version';
+  }
+
+  @override
+  String agentCliUpdateAvailableTo(String version) {
+    return 'Actualización disponible → $version';
+  }
+
+  @override
+  String get agentCliUpToDate => 'Actualizado';
+
+  @override
+  String get agentCliUpdatingItem => 'Actualizando…';
+
+  @override
+  String get agentCliInstall => 'Instalar';
+
+  @override
+  String get agentCliReinstall => 'Reinstalar / actualizar';
+
+  @override
   String get channelOfficial => 'Acceso oficial';
 
   @override

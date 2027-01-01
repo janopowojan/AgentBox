@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../feel/feel.dart';
+import '../../l10n/l10n.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/agent_backend_state.dart';
@@ -1258,12 +1259,13 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
   }
 
   Future<void> _load({required bool checkLatest}) async {
+    final l10n = context.l10n;
     final conn = ref.read(agentBackendsConnectionProvider);
     if (conn == null) {
       if (mounted) {
         setState(() {
           _loading = false;
-          _notice = '当前未连接到容器';
+          _notice = l10n.agentCliNotConnected;
         });
       }
       return;
@@ -1287,13 +1289,14 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
         setState(() {
           _loading = false;
           _checking = false;
-          _notice = '获取版本失败：$err';
+          _notice = l10n.agentCliLoadFailed('$err');
         });
       }
     }
   }
 
   Future<void> _toggleAgyLock(bool disabled) async {
+    final l10n = context.l10n;
     final conn = ref.read(agentBackendsConnectionProvider);
     if (conn == null || _updatingId != null) return;
     setState(() => _updatingId = 'lock');
@@ -1304,23 +1307,24 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
         setState(() {
           _snap = snap;
           _notice = disabled
-              ? '已开启 Antigravity 锁版（AGY_CLI_DISABLE_AUTO_UPDATE=1），防止静默自动更新导致不兼容'
-              : '已允许 Antigravity 按需自动更新';
+              ? l10n.agentCliLockOn
+              : l10n.agentCliLockOff;
         });
       }
     } on Object catch (err) {
-      if (mounted) setState(() => _notice = '设置锁版失败：$err');
+      if (mounted) setState(() => _notice = l10n.agentCliLockFailed('$err'));
     } finally {
       if (mounted) setState(() => _updatingId = null);
     }
   }
 
   Future<void> _update(String agent) async {
+    final l10n = context.l10n;
     final conn = ref.read(agentBackendsConnectionProvider);
     if (conn == null || _updatingId != null) return;
     setState(() {
       _updatingId = agent;
-      _notice = agent == 'all' ? '正在批量更新全部 4 个核心 CLI，请稍候…' : '正在更新 $agent，请稍候…';
+      _notice = agent == 'all' ? l10n.agentCliUpdatingAll : l10n.agentCliUpdating(agent);
     });
     try {
       final res = await conn.client.updateManagedCli(agent);
@@ -1329,35 +1333,36 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
       setState(() {
         _snap = res.status;
         _notice = res.ok
-            ? '更新完成（Antigravity 更新前已自动保留 .old 备份）'
-            : '部分更新失败：${res.tail.isEmpty ? "请检查网络" : res.tail.last}';
+            ? l10n.agentCliUpdateDone
+            : l10n.agentCliPartialFailed(res.tail.isEmpty ? l10n.agentCliCheckNetwork : res.tail.last);
       });
       unawaited(ref.read(agentBackendsScanProvider.notifier).rescan());
     } on Object catch (err) {
-      if (mounted) setState(() => _notice = '更新失败：$err');
+      if (mounted) setState(() => _notice = l10n.agentCliUpdateFailed('$err'));
     } finally {
       if (mounted) setState(() => _updatingId = null);
     }
   }
 
   Future<void> _rollbackAgy() async {
+    final l10n = context.l10n;
     final conn = ref.read(agentBackendsConnectionProvider);
     if (conn == null || _updatingId != null) return;
     final ok = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: const Text('回滚 Antigravity CLI？'),
-        content: Text('将把 /usr/local/bin/agy 恢复为上一次更新前备份的版本（${_snap?.agyRollbackVersion ?? "旧版本"}）。'),
+        title: Text(l10n.agentCliRollbackTitle),
+        content: Text(l10n.agentCliRollbackBody(_snap?.agyRollbackVersion ?? l10n.agentCliRollbackOldVersion)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialog, false), child: const Text('取消')),
-          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: const Text('立即回滚')),
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.agentCliRollbackNow)),
         ],
       ),
     );
     if (ok != true || !mounted) return;
     setState(() {
       _updatingId = 'rollback';
-      _notice = '正在回滚 Antigravity…';
+      _notice = l10n.agentCliRollingBack;
     });
     try {
       final snap = await conn.client.rollbackAgyCli();
@@ -1365,12 +1370,12 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
         Feel.finished();
         setState(() {
           _snap = snap;
-          _notice = '已回滚 Antigravity 至上一版本';
+          _notice = l10n.agentCliRolledBack;
         });
         unawaited(ref.read(agentBackendsScanProvider.notifier).rescan());
       }
     } on Object catch (err) {
-      if (mounted) setState(() => _notice = '回滚失败：$err');
+      if (mounted) setState(() => _notice = l10n.agentCliRollbackFailed('$err'));
     } finally {
       if (mounted) setState(() => _updatingId = null);
     }
@@ -1378,6 +1383,7 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     final snap = _snap;
@@ -1392,10 +1398,10 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SheetTitleBar(
-              'CLI 统一版本与更新中心',
+              l10n.agentCliCenterSheetTitle,
               actions: [
                 SheetIconButton(
-                  tooltip: '检查远端最新版',
+                  tooltip: l10n.agentCliCheckRemote,
                   icon: AppIcons.checkUpdate,
                   onPressed: (_checking || _updatingId != null) ? null : () => unawaited(_load(checkLatest: true)),
                 ),
@@ -1415,12 +1421,12 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(_notice ?? '未能获取 CLI 版本状态', style: TextStyle(color: colors.danger)),
+                    Text(_notice ?? l10n.agentCliStatusUnavailable, style: TextStyle(color: colors.danger)),
                     const SizedBox(height: 12),
                     OutlinedButton.icon(
                       onPressed: () => unawaited(_load(checkLatest: false)),
                       icon: const Icon(AppIcons.refresh, size: 16),
-                      label: const Text('重试'),
+                      label: Text(l10n.commonRetry),
                     ),
                   ],
                 ),
@@ -1434,8 +1440,8 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
                     children: [
                       SwitchListTile.adaptive(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('锁定 Antigravity 自动更新'),
-                        subtitle: const Text('持久化注入 AGY_CLI_DISABLE_AUTO_UPDATE=1，仅在手动点击更新时升级'),
+                        title: Text(l10n.agentCliLockTitle),
+                        subtitle: Text(l10n.agentCliLockSubtitle),
                         value: snap.agyAutoUpdateDisabled,
                         onChanged: _updatingId != null ? null : (v) => unawaited(_toggleAgyLock(v)),
                       ),
@@ -1447,7 +1453,7 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
                                   ? null
                                   : () => unawaited(_load(checkLatest: true)),
                               icon: const Icon(AppIcons.checkUpdate, size: 16),
-                              label: Text(_checking ? '检查中…' : '检查全部新版'),
+                              label: Text(_checking ? l10n.agentCliChecking : l10n.agentCliCheckAll),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -1455,7 +1461,7 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
                             child: FilledButton.icon(
                               onPressed: _updatingId != null ? null : () => unawaited(_update('all')),
                               icon: const Icon(AppIcons.download, size: 16),
-                              label: const Text('一键全部更新'),
+                              label: Text(l10n.agentCliUpdateAll),
                             ),
                           ),
                         ],
@@ -1465,7 +1471,7 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
                         OutlinedButton.icon(
                           onPressed: _updatingId != null ? null : () => unawaited(_rollbackAgy()),
                           icon: const Icon(AppIcons.replay, size: 16),
-                          label: Text('回滚 Antigravity 至上一备份版本 (${snap.agyRollbackVersion ?? ".old"})'),
+                          label: Text(l10n.agentCliRollbackButton(snap.agyRollbackVersion ?? '.old')),
                         ),
                       ],
                       if (_notice != null) ...[
@@ -1492,11 +1498,11 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
                                       const SizedBox(height: 2),
                                       Text(
                                         !item.installed
-                                            ? '未安装'
+                                            ? l10n.agentCliNotInstalled
                                             : [
-                                                '当前 ${item.currentVersion ?? "已安装"}',
+                                                l10n.agentCliCurrentVersion(item.currentVersion ?? l10n.agentCliInstalledFallback),
                                                 if (item.latestVersion != null)
-                                                  item.updateAvailable ? '可更新 → ${item.latestVersion}' : '已是最新',
+                                                  item.updateAvailable ? l10n.agentCliUpdateAvailableTo('${item.latestVersion}') : l10n.agentCliUpToDate,
                                               ].join(' · '),
                                         style: theme.textTheme.bodySmall?.copyWith(
                                           color: item.updateAvailable ? theme.colorScheme.primary : colors.textTertiary,
@@ -1509,8 +1515,8 @@ class _CliUpdateCenterSheetState extends ConsumerState<_CliUpdateCenterSheet> {
                                   onPressed: _updatingId != null ? null : () => unawaited(_update(item.id)),
                                   child: Text(
                                     _updatingId == item.id
-                                        ? '更新中…'
-                                        : (!item.installed ? '安装' : (item.updateAvailable ? '更新' : '重装/升级')),
+                                        ? l10n.agentCliUpdatingItem
+                                        : (!item.installed ? l10n.agentCliInstall : (item.updateAvailable ? l10n.agentSettingsUpdate : l10n.agentCliReinstall)),
                                   ),
                                 ),
                               ],

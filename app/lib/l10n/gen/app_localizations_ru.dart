@@ -2563,6 +2563,297 @@ class L10nRu extends L10n {
   String get agentStartupUnavailable => 'Сейчас не обнаружен';
 
   @override
+  String agentsNewVersion(String version) {
+    return 'доступна v$version';
+  }
+
+  @override
+  String get agentsCheckAllUpdates => 'Проверить обновления всех';
+
+  @override
+  String agentsCheckUpdatesFailed(String error) {
+    return 'Не удалось проверить обновления: $error';
+  }
+
+  @override
+  String agentsUpdatesFound(int count) {
+    return 'Доступны обновления для агентов: $count';
+  }
+
+  @override
+  String get agentsAllUpToDate => 'Все установленные агенты обновлены';
+
+  @override
+  String get agentsContainerTerminal => 'Терминал контейнера';
+
+  @override
+  String get agentsCliCenterTitle => 'Центр версий и блокировки CLI';
+
+  @override
+  String get agentsCliCenterSubtitle => 'Проверить и обновить agy / mcode / dsh / pi, управлять блокировкой автообновления Antigravity и откатом';
+
+  @override
+  String get agentsUsageStatsTitle => 'Статистика использования всех агентов';
+
+  @override
+  String get agentsUsageStatsSubtitle => 'Токены за сегодня / 7 дней / всего, скорость вывода, шаги и распределение по агентам';
+
+  @override
+  String get agentUsageLedgerTitle => 'Общая статистика всех агентов';
+
+  @override
+  String get agentUsageLedgerClearTitle => 'Очистить общую статистику использования';
+
+  @override
+  String get agentUsageLedgerClearBody => 'Будут очищены сегодняшняя, за 7 дней и вся историческая статистика нескольких агентов на этом устройстве. Чаты и настройки агентов не затронуты.';
+
+  @override
+  String get agentUsageLedgerCleared => 'Очистить';
+
+  @override
+  String agentUsageLedgerClearFailed(String error) {
+    return 'Не удалось очистить: $error';
+  }
+
+  @override
+  String get agentUsageLedgerRefresh => 'Обновить статистику';
+
+  @override
+  String get agentUsageLedgerClearTooltip => 'Очистить статистику';
+
+  @override
+  String get agentUsageLedgerLoading => 'Загрузка учёта использования…';
+
+  @override
+  String agentUsageLedgerLoadFailed(String error) {
+    return 'Не удалось прочитать статистику использования: $error';
+  }
+
+  @override
+  String get agentUsageLedgerUnavailable => 'На этом хосте ещё не включён постоянный журнал использования (запись начнётся после перезапуска движка или обновления хоста).';
+
+  @override
+  String agentUsageLedgerTurns(int turns) {
+    return '$turns ход(ов)';
+  }
+
+  @override
+  String agentUsageLedgerSteps(int steps) {
+    return '$steps шагов';
+  }
+
+  @override
+  String agentUsageLedgerChangedFiles(int count) {
+    return 'Изменено файлов: $count';
+  }
+
+  @override
+  String agentUsageLedgerCacheHit(String rate) {
+    return 'Попадания в кэш $rate';
+  }
+
+  @override
+  String agentUsageLedgerReasoning(String tokens) {
+    return 'Рассуждение $tokens';
+  }
+
+  @override
+  String agentUsageLedgerCost(String cost) {
+    return 'Стоимость $cost';
+  }
+
+  @override
+  String get agentUsageLedgerLocalEstimate => 'Оценка с локальной калибровкой';
+
+  @override
+  String agentUsageLedgerEstimatedTurns(int count) {
+    return 'Включая оценённых ходов: $count';
+  }
+
+  @override
+  String get agentUsagePeriodToday => 'Сегодня';
+
+  @override
+  String get agentUsagePeriodLast7d => 'За 7 дней';
+
+  @override
+  String get agentUsagePeriodAllTime => 'Всего';
+
+  @override
+  String get agentUsageTodayEmpty => 'Сегодня использования пока нет; оно начнёт накапливаться после любого завершённого хода агента.';
+
+  @override
+  String get agentUsageEmpty => 'Использования пока нет; статистика начнётся после любого завершённого хода агента.';
+
+  @override
+  String get agentUsageTotalTokens => 'Всего токенов';
+
+  @override
+  String get agentUsageTotalInput => 'Всего на входе';
+
+  @override
+  String get agentUsageTotalOutput => 'На выходе';
+
+  @override
+  String get agentUsagePerSecond => 'токенов/сек';
+
+  @override
+  String get agentUsageByAgent => 'Использование по агентам';
+
+  @override
+  String get agentUsageTopModels => 'Частые модели';
+
+  @override
+  String agentUsageRowTurns(int turns) {
+    return '$turns ход.';
+  }
+
+  @override
+  String agentUsageRowSteps(int steps) {
+    return '$steps шагов';
+  }
+
+  @override
+  String agentUsageRowFiles(int count) {
+    return '$count файл(ов)';
+  }
+
+  @override
+  String agentUsageRowCacheRate(String rate) {
+    return 'Кэш $rate';
+  }
+
+  @override
+  String agentUsageRowCacheTokens(String tokens) {
+    return 'Кэш $tokens';
+  }
+
+  @override
+  String get agentCliNotConnected => 'Нет подключения к контейнеру';
+
+  @override
+  String agentCliLoadFailed(String error) {
+    return 'Не удалось получить версии: $error';
+  }
+
+  @override
+  String get agentCliLockOn => 'Блокировка обновлений Antigravity включена (AGY_CLI_DISABLE_AUTO_UPDATE=1) — тихие автообновления не сломают совместимость';
+
+  @override
+  String get agentCliLockOff => 'Antigravity теперь может обновляться автоматически по мере необходимости';
+
+  @override
+  String agentCliLockFailed(String error) {
+    return 'Не удалось задать блокировку обновлений: $error';
+  }
+
+  @override
+  String get agentCliUpdatingAll => 'Обновляются все 4 основных CLI…';
+
+  @override
+  String agentCliUpdating(String agent) {
+    return 'Обновляется $agent…';
+  }
+
+  @override
+  String get agentCliUpdateDone => 'Обновление завершено (предыдущая версия Antigravity сохранена как .old копия)';
+
+  @override
+  String agentCliPartialFailed(String detail) {
+    return 'Часть обновлений не удалась: $detail';
+  }
+
+  @override
+  String get agentCliCheckNetwork => 'Проверьте сеть';
+
+  @override
+  String agentCliUpdateFailed(String error) {
+    return 'Не удалось обновить: $error';
+  }
+
+  @override
+  String get agentCliRollbackTitle => 'Откатить Antigravity CLI?';
+
+  @override
+  String agentCliRollbackBody(String version) {
+    return '/usr/local/bin/agy будет восстановлен до версии, сохранённой перед последним обновлением ($version).';
+  }
+
+  @override
+  String get agentCliRollbackOldVersion => 'предыдущая версия';
+
+  @override
+  String get agentCliRollbackNow => 'Откатить сейчас';
+
+  @override
+  String get agentCliRollingBack => 'Выполняется откат Antigravity…';
+
+  @override
+  String get agentCliRolledBack => 'Antigravity откачён до предыдущей версии';
+
+  @override
+  String agentCliRollbackFailed(String error) {
+    return 'Откат не удался: $error';
+  }
+
+  @override
+  String get agentCliCenterSheetTitle => 'Центр версий и обновлений CLI';
+
+  @override
+  String get agentCliCheckRemote => 'Проверить последние версии на сервере';
+
+  @override
+  String get agentCliStatusUnavailable => 'Не удалось получить статус версий CLI';
+
+  @override
+  String get agentCliLockTitle => 'Заблокировать автообновления Antigravity';
+
+  @override
+  String get agentCliLockSubtitle => 'Постоянно устанавливает AGY_CLI_DISABLE_AUTO_UPDATE=1; обновление только при ручном нажатии';
+
+  @override
+  String get agentCliChecking => 'Проверка…';
+
+  @override
+  String get agentCliCheckAll => 'Проверить все на обновления';
+
+  @override
+  String get agentCliUpdateAll => 'Обновить всё';
+
+  @override
+  String agentCliRollbackButton(String version) {
+    return 'Откатить Antigravity к предыдущей копии ($version)';
+  }
+
+  @override
+  String get agentCliNotInstalled => 'Не установлено';
+
+  @override
+  String get agentCliInstalledFallback => 'Установлено';
+
+  @override
+  String agentCliCurrentVersion(String version) {
+    return 'Текущая: $version';
+  }
+
+  @override
+  String agentCliUpdateAvailableTo(String version) {
+    return 'Доступно обновление → $version';
+  }
+
+  @override
+  String get agentCliUpToDate => 'Уже актуально';
+
+  @override
+  String get agentCliUpdatingItem => 'Обновляется…';
+
+  @override
+  String get agentCliInstall => 'Установить';
+
+  @override
+  String get agentCliReinstall => 'Переустановить / обновить';
+
+  @override
   String get channelOfficial => 'Официальный вход';
 
   @override

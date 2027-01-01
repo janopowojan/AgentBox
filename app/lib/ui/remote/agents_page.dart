@@ -248,7 +248,7 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
         leading: AgentMark(id: backend.id, label: backend.label),
         title: backend.label,
         subtitle: hasNewVersion && !installing
-            ? '$about · 新版 v${updateInfo!.latestVersion}'
+            ? '$about · ${l10n.agentsNewVersion(updateInfo!.latestVersion)}'
             : about,
         subtitleColor: showBroken ? colors.danger : null,
         subtitleMaxLines: about.contains('\n') || showBroken ? 2 : 1,
@@ -258,7 +258,7 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
             : showUpdatePill
             ? actionPill(
                 key: ValueKey('agent-update-${backend.id}'),
-                label: hasNewVersion ? '更新' : l10n.agentSettingsUpdate,
+                label: l10n.agentSettingsUpdate,
                 primary: false,
                 onPressed: () => unawaited(installAgentWithNotice(context, ref, backend, version: 'latest')),
               )
@@ -302,7 +302,7 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
         GlassIconButton(
           key: const ValueKey('agents-check-updates'),
           icon: AppIcons.download,
-          tooltip: '检查全部更新',
+          tooltip: l10n.agentsCheckAllUpdates,
           onPressed: updates.checking
               ? null
               : () async {
@@ -314,8 +314,8 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
                     SnackBar(
                       content: Text(
                         err != null
-                            ? '检查更新失败：$err'
-                            : (count > 0 ? '发现 $count 个 Agent 有可更新版本' : '全部已安装的 Agent 均为最新'),
+                            ? l10n.agentsCheckUpdatesFailed('$err')
+                            : (count > 0 ? l10n.agentsUpdatesFound(count) : l10n.agentsAllUpToDate),
                       ),
                     ),
                   );
@@ -324,7 +324,7 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
         GlassIconButton(
           key: const ValueKey('agents-open-terminal'),
           icon: AppIcons.terminal,
-          tooltip: '容器终端',
+          tooltip: l10n.agentsContainerTerminal,
           onPressed: () => push(TerminalPage.route(hostTerminalOwner)),
         ),
         const AgentRescanAction(buttonKey: ValueKey('agents-rescan')),
@@ -356,15 +356,15 @@ class _AgentsPageState extends ConsumerState<AgentsPage> {
             ListPageRow(
               key: const ValueKey('agents-cli-center'),
               leading: const AgentMark.icon(AppIcons.checkUpdate),
-              title: 'CLI 统一版本与锁版中心',
-              subtitle: '批量检查/升级 agy / mcode / dsh / pi，控制 Antigravity 自动更新锁版与回滚',
+              title: l10n.agentsCliCenterTitle,
+              subtitle: l10n.agentsCliCenterSubtitle,
               onTap: () => unawaited(showCliUpdateCenterSheet(context, ref)),
             ),
             ListPageRow(
               key: const ValueKey('agents-usage-stats'),
               leading: const AgentMark.icon(AppIcons.chart),
-              title: '全 Agent 用量统计',
-              subtitle: '查看今日 / 近 7 天 / 累计 Token、出字速度、步数与各 Agent 消耗分布',
+              title: l10n.agentsUsageStatsTitle,
+              subtitle: l10n.agentsUsageStatsSubtitle,
               onTap: () => unawaited(showAgentUsageLedgerSheet(context)),
             ),
           ],

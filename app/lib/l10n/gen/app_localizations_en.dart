@@ -2475,6 +2475,321 @@ class L10nEn extends L10n {
   String get agentStartupUnavailable => 'Not currently detected';
 
   @override
+  String agentsNewVersion(String version) {
+    return 'v$version available';
+  }
+
+  @override
+  String get agentsCheckAllUpdates => 'Check all for updates';
+
+  @override
+  String agentsCheckUpdatesFailed(String error) {
+    return 'Update check failed: $error';
+  }
+
+  @override
+  String agentsUpdatesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '\$count agents have updates available',
+      one: '1 agent has an update available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agentsAllUpToDate => 'All installed agents are up to date';
+
+  @override
+  String get agentsContainerTerminal => 'Container terminal';
+
+  @override
+  String get agentsCliCenterTitle => 'CLI version & update-lock center';
+
+  @override
+  String get agentsCliCenterSubtitle => 'Batch-check and upgrade agy / mcode / dsh / pi, and control Antigravity auto-update locking and rollback';
+
+  @override
+  String get agentsUsageStatsTitle => 'All-agent usage stats';
+
+  @override
+  String get agentsUsageStatsSubtitle => 'Today / last 7 days / total tokens, output speed, steps, and per-agent usage';
+
+  @override
+  String get agentUsageLedgerTitle => 'All-agent cumulative stats';
+
+  @override
+  String get agentUsageLedgerClearTitle => 'Clear cumulative usage stats';
+
+  @override
+  String get agentUsageLedgerClearBody => 'This clears today\'s, the last 7 days\', and all historical multi-agent usage stats stored on this device. Chats and agent settings are unaffected.';
+
+  @override
+  String get agentUsageLedgerCleared => 'Clear';
+
+  @override
+  String agentUsageLedgerClearFailed(String error) {
+    return 'Failed to clear: $error';
+  }
+
+  @override
+  String get agentUsageLedgerRefresh => 'Refresh stats';
+
+  @override
+  String get agentUsageLedgerClearTooltip => 'Clear stats';
+
+  @override
+  String get agentUsageLedgerLoading => 'Loading usage ledger…';
+
+  @override
+  String agentUsageLedgerLoadFailed(String error) {
+    return 'Failed to read usage stats: $error';
+  }
+
+  @override
+  String get agentUsageLedgerUnavailable => 'This host hasn\'t enabled the persistent usage ledger yet (recording starts automatically after an engine restart or host update).';
+
+  @override
+  String agentUsageLedgerTurns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '\$count turns',
+      one: '1 turn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentUsageLedgerSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '\$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentUsageLedgerChangedFiles(int count) {
+    return '$count files changed';
+  }
+
+  @override
+  String agentUsageLedgerCacheHit(String rate) {
+    return 'Cache hit $rate';
+  }
+
+  @override
+  String agentUsageLedgerReasoning(String tokens) {
+    return 'Reasoning $tokens';
+  }
+
+  @override
+  String agentUsageLedgerCost(String cost) {
+    return 'Cost $cost';
+  }
+
+  @override
+  String get agentUsageLedgerLocalEstimate => 'Locally calibrated estimate';
+
+  @override
+  String agentUsageLedgerEstimatedTurns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '\$count',
+      one: '1',
+    );
+    return 'Includes $_temp0 estimated turn(s)';
+  }
+
+  @override
+  String get agentUsagePeriodToday => 'Today';
+
+  @override
+  String get agentUsagePeriodLast7d => 'Last 7 days';
+
+  @override
+  String get agentUsagePeriodAllTime => 'All time';
+
+  @override
+  String get agentUsageTodayEmpty => 'No usage recorded today yet; it accumulates automatically once you complete any agent chat turn.';
+
+  @override
+  String get agentUsageEmpty => 'No usage recorded yet; stats start automatically once you complete any agent chat turn.';
+
+  @override
+  String get agentUsageTotalTokens => 'Total tokens';
+
+  @override
+  String get agentUsageTotalInput => 'Total input';
+
+  @override
+  String get agentUsageTotalOutput => 'Output';
+
+  @override
+  String get agentUsagePerSecond => 'tokens/sec';
+
+  @override
+  String get agentUsageByAgent => 'Per-agent usage';
+
+  @override
+  String get agentUsageTopModels => 'Top models';
+
+  @override
+  String agentUsageRowTurns(int turns) {
+    return '$turns turns';
+  }
+
+  @override
+  String agentUsageRowSteps(int steps) {
+    return '$steps steps';
+  }
+
+  @override
+  String agentUsageRowFiles(int count) {
+    return '$count files';
+  }
+
+  @override
+  String agentUsageRowCacheRate(String rate) {
+    return 'Cache $rate';
+  }
+
+  @override
+  String agentUsageRowCacheTokens(String tokens) {
+    return 'Cache $tokens';
+  }
+
+  @override
+  String get agentCliNotConnected => 'Not connected to the container';
+
+  @override
+  String agentCliLoadFailed(String error) {
+    return 'Failed to load versions: $error';
+  }
+
+  @override
+  String get agentCliLockOn => 'Antigravity update lock is on (AGY_CLI_DISABLE_AUTO_UPDATE=1), preventing silent auto-updates from breaking compatibility';
+
+  @override
+  String get agentCliLockOff => 'Antigravity may now auto-update on demand';
+
+  @override
+  String agentCliLockFailed(String error) {
+    return 'Failed to set update lock: $error';
+  }
+
+  @override
+  String get agentCliUpdatingAll => 'Updating all 4 core CLIs…';
+
+  @override
+  String agentCliUpdating(String agent) {
+    return 'Updating $agent…';
+  }
+
+  @override
+  String get agentCliUpdateDone => 'Update complete (Antigravity\'s previous version kept as a .old backup)';
+
+  @override
+  String agentCliPartialFailed(String detail) {
+    return 'Some updates failed: $detail';
+  }
+
+  @override
+  String get agentCliCheckNetwork => 'Check your network';
+
+  @override
+  String agentCliUpdateFailed(String error) {
+    return 'Update failed: $error';
+  }
+
+  @override
+  String get agentCliRollbackTitle => 'Roll back Antigravity CLI?';
+
+  @override
+  String agentCliRollbackBody(String version) {
+    return 'This restores /usr/local/bin/agy to the version backed up before the last update ($version).';
+  }
+
+  @override
+  String get agentCliRollbackOldVersion => 'previous version';
+
+  @override
+  String get agentCliRollbackNow => 'Roll back now';
+
+  @override
+  String get agentCliRollingBack => 'Rolling back Antigravity…';
+
+  @override
+  String get agentCliRolledBack => 'Antigravity rolled back to the previous version';
+
+  @override
+  String agentCliRollbackFailed(String error) {
+    return 'Rollback failed: $error';
+  }
+
+  @override
+  String get agentCliCenterSheetTitle => 'CLI versions & update center';
+
+  @override
+  String get agentCliCheckRemote => 'Check remote latest versions';
+
+  @override
+  String get agentCliStatusUnavailable => 'Couldn\'t load CLI version status';
+
+  @override
+  String get agentCliLockTitle => 'Lock Antigravity auto-updates';
+
+  @override
+  String get agentCliLockSubtitle => 'Persistently sets AGY_CLI_DISABLE_AUTO_UPDATE=1; upgrades only when you tap Update manually';
+
+  @override
+  String get agentCliChecking => 'Checking…';
+
+  @override
+  String get agentCliCheckAll => 'Check all for updates';
+
+  @override
+  String get agentCliUpdateAll => 'Update all';
+
+  @override
+  String agentCliRollbackButton(String version) {
+    return 'Roll back Antigravity to previous backup ($version)';
+  }
+
+  @override
+  String get agentCliNotInstalled => 'Not installed';
+
+  @override
+  String get agentCliInstalledFallback => 'Installed';
+
+  @override
+  String agentCliCurrentVersion(String version) {
+    return 'Current: $version';
+  }
+
+  @override
+  String agentCliUpdateAvailableTo(String version) {
+    return 'Update available → $version';
+  }
+
+  @override
+  String get agentCliUpToDate => 'Up to date';
+
+  @override
+  String get agentCliUpdatingItem => 'Updating…';
+
+  @override
+  String get agentCliInstall => 'Install';
+
+  @override
+  String get agentCliReinstall => 'Reinstall / upgrade';
+
+  @override
   String get channelOfficial => 'Official sign-in';
 
   @override

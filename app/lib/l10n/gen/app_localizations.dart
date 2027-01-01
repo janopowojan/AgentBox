@@ -4471,6 +4471,480 @@ abstract class L10n {
   /// **'当前未检测到，可保留或重新选择'**
   String get agentStartupUnavailable;
 
+  /// No description provided for @agentsNewVersion.
+  ///
+  /// In zh, this message translates to:
+  /// **'新版 v{version}'**
+  String agentsNewVersion(String version);
+
+  /// No description provided for @agentsCheckAllUpdates.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查全部更新'**
+  String get agentsCheckAllUpdates;
+
+  /// No description provided for @agentsCheckUpdatesFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查更新失败：{error}'**
+  String agentsCheckUpdatesFailed(String error);
+
+  /// No description provided for @agentsUpdatesFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'发现 {count} 个 Agent 有可更新版本'**
+  String agentsUpdatesFound(int count);
+
+  /// No description provided for @agentsAllUpToDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部已安装的 Agent 均为最新'**
+  String get agentsAllUpToDate;
+
+  /// No description provided for @agentsContainerTerminal.
+  ///
+  /// In zh, this message translates to:
+  /// **'容器终端'**
+  String get agentsContainerTerminal;
+
+  /// No description provided for @agentsCliCenterTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'CLI 统一版本与锁版中心'**
+  String get agentsCliCenterTitle;
+
+  /// No description provided for @agentsCliCenterSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量检查/升级 agy / mcode / dsh / pi，控制 Antigravity 自动更新锁版与回滚'**
+  String get agentsCliCenterSubtitle;
+
+  /// No description provided for @agentsUsageStatsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'全 Agent 用量统计'**
+  String get agentsUsageStatsTitle;
+
+  /// No description provided for @agentsUsageStatsSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看今日 / 近 7 天 / 累计 Token、出字速度、步数与各 Agent 消耗分布'**
+  String get agentsUsageStatsSubtitle;
+
+  /// No description provided for @agentUsageLedgerTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'全 Agent 累计统计'**
+  String get agentUsageLedgerTitle;
+
+  /// No description provided for @agentUsageLedgerClearTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'清空累计用量统计'**
+  String get agentUsageLedgerClearTitle;
+
+  /// No description provided for @agentUsageLedgerClearBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'将清零本机持久化记录的今日、近 7 天及历史多 Agent 用量统计，不影响对话记录与任何 Agent 配置。'**
+  String get agentUsageLedgerClearBody;
+
+  /// No description provided for @agentUsageLedgerCleared.
+  ///
+  /// In zh, this message translates to:
+  /// **'清空'**
+  String get agentUsageLedgerCleared;
+
+  /// No description provided for @agentUsageLedgerClearFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'清空失败：{error}'**
+  String agentUsageLedgerClearFailed(String error);
+
+  /// No description provided for @agentUsageLedgerRefresh.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新统计'**
+  String get agentUsageLedgerRefresh;
+
+  /// No description provided for @agentUsageLedgerClearTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'清空统计'**
+  String get agentUsageLedgerClearTooltip;
+
+  /// No description provided for @agentUsageLedgerLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在加载用量账本…'**
+  String get agentUsageLedgerLoading;
+
+  /// No description provided for @agentUsageLedgerLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'读取用量统计失败：{error}'**
+  String agentUsageLedgerLoadFailed(String error);
+
+  /// No description provided for @agentUsageLedgerUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前宿主暂未启用持久用量账本（重启引擎或更新宿主后自动记录）。'**
+  String get agentUsageLedgerUnavailable;
+
+  /// No description provided for @agentUsageLedgerTurns.
+  ///
+  /// In zh, this message translates to:
+  /// **'{turns} 轮'**
+  String agentUsageLedgerTurns(int turns);
+
+  /// No description provided for @agentUsageLedgerSteps.
+  ///
+  /// In zh, this message translates to:
+  /// **'{steps} 步'**
+  String agentUsageLedgerSteps(int steps);
+
+  /// No description provided for @agentUsageLedgerChangedFiles.
+  ///
+  /// In zh, this message translates to:
+  /// **'改动 {count} 文件'**
+  String agentUsageLedgerChangedFiles(int count);
+
+  /// No description provided for @agentUsageLedgerCacheHit.
+  ///
+  /// In zh, this message translates to:
+  /// **'缓存命中 {rate}'**
+  String agentUsageLedgerCacheHit(String rate);
+
+  /// No description provided for @agentUsageLedgerReasoning.
+  ///
+  /// In zh, this message translates to:
+  /// **'思考 {tokens}'**
+  String agentUsageLedgerReasoning(String tokens);
+
+  /// No description provided for @agentUsageLedgerCost.
+  ///
+  /// In zh, this message translates to:
+  /// **'花费 {cost}'**
+  String agentUsageLedgerCost(String cost);
+
+  /// No description provided for @agentUsageLedgerLocalEstimate.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地校准估算'**
+  String get agentUsageLedgerLocalEstimate;
+
+  /// No description provided for @agentUsageLedgerEstimatedTurns.
+  ///
+  /// In zh, this message translates to:
+  /// **'含 {count} 轮估算'**
+  String agentUsageLedgerEstimatedTurns(int count);
+
+  /// No description provided for @agentUsagePeriodToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日'**
+  String get agentUsagePeriodToday;
+
+  /// No description provided for @agentUsagePeriodLast7d.
+  ///
+  /// In zh, this message translates to:
+  /// **'近 7 天'**
+  String get agentUsagePeriodLast7d;
+
+  /// No description provided for @agentUsagePeriodAllTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计'**
+  String get agentUsagePeriodAllTime;
+
+  /// No description provided for @agentUsageTodayEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日暂无对话用量记录，完成任意一轮 Agent 对话后自动累计。'**
+  String get agentUsageTodayEmpty;
+
+  /// No description provided for @agentUsageEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无用量记录，完成任意一轮 Agent 对话后自动统计。'**
+  String get agentUsageEmpty;
+
+  /// No description provided for @agentUsageTotalTokens.
+  ///
+  /// In zh, this message translates to:
+  /// **'总 Token'**
+  String get agentUsageTotalTokens;
+
+  /// No description provided for @agentUsageTotalInput.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计输入'**
+  String get agentUsageTotalInput;
+
+  /// No description provided for @agentUsageTotalOutput.
+  ///
+  /// In zh, this message translates to:
+  /// **'输出'**
+  String get agentUsageTotalOutput;
+
+  /// No description provided for @agentUsagePerSecond.
+  ///
+  /// In zh, this message translates to:
+  /// **'tokens/秒'**
+  String get agentUsagePerSecond;
+
+  /// No description provided for @agentUsageByAgent.
+  ///
+  /// In zh, this message translates to:
+  /// **'各 Agent 消耗'**
+  String get agentUsageByAgent;
+
+  /// No description provided for @agentUsageTopModels.
+  ///
+  /// In zh, this message translates to:
+  /// **'常用模型'**
+  String get agentUsageTopModels;
+
+  /// No description provided for @agentUsageRowTurns.
+  ///
+  /// In zh, this message translates to:
+  /// **'{turns}轮'**
+  String agentUsageRowTurns(int turns);
+
+  /// No description provided for @agentUsageRowSteps.
+  ///
+  /// In zh, this message translates to:
+  /// **'{steps}步'**
+  String agentUsageRowSteps(int steps);
+
+  /// No description provided for @agentUsageRowFiles.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count}文件'**
+  String agentUsageRowFiles(int count);
+
+  /// No description provided for @agentUsageRowCacheRate.
+  ///
+  /// In zh, this message translates to:
+  /// **'缓存 {rate}'**
+  String agentUsageRowCacheRate(String rate);
+
+  /// No description provided for @agentUsageRowCacheTokens.
+  ///
+  /// In zh, this message translates to:
+  /// **'缓存 {tokens}'**
+  String agentUsageRowCacheTokens(String tokens);
+
+  /// No description provided for @agentCliNotConnected.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前未连接到容器'**
+  String get agentCliNotConnected;
+
+  /// No description provided for @agentCliLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'获取版本失败：{error}'**
+  String agentCliLoadFailed(String error);
+
+  /// No description provided for @agentCliLockOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'已开启 Antigravity 锁版（AGY_CLI_DISABLE_AUTO_UPDATE=1），防止静默自动更新导致不兼容'**
+  String get agentCliLockOn;
+
+  /// No description provided for @agentCliLockOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'已允许 Antigravity 按需自动更新'**
+  String get agentCliLockOff;
+
+  /// No description provided for @agentCliLockFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置锁版失败：{error}'**
+  String agentCliLockFailed(String error);
+
+  /// No description provided for @agentCliUpdatingAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在批量更新全部 4 个核心 CLI，请稍候…'**
+  String get agentCliUpdatingAll;
+
+  /// No description provided for @agentCliUpdating.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在更新 {agent}，请稍候…'**
+  String agentCliUpdating(String agent);
+
+  /// No description provided for @agentCliUpdateDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'更新完成（Antigravity 更新前已自动保留 .old 备份）'**
+  String get agentCliUpdateDone;
+
+  /// No description provided for @agentCliPartialFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分更新失败：{detail}'**
+  String agentCliPartialFailed(String detail);
+
+  /// No description provided for @agentCliCheckNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'请检查网络'**
+  String get agentCliCheckNetwork;
+
+  /// No description provided for @agentCliUpdateFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'更新失败：{error}'**
+  String agentCliUpdateFailed(String error);
+
+  /// No description provided for @agentCliRollbackTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'回滚 Antigravity CLI？'**
+  String get agentCliRollbackTitle;
+
+  /// No description provided for @agentCliRollbackBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'将把 /usr/local/bin/agy 恢复为上一次更新前备份的版本（{version}）。'**
+  String agentCliRollbackBody(String version);
+
+  /// No description provided for @agentCliRollbackOldVersion.
+  ///
+  /// In zh, this message translates to:
+  /// **'旧版本'**
+  String get agentCliRollbackOldVersion;
+
+  /// No description provided for @agentCliRollbackNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'立即回滚'**
+  String get agentCliRollbackNow;
+
+  /// No description provided for @agentCliRollingBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在回滚 Antigravity…'**
+  String get agentCliRollingBack;
+
+  /// No description provided for @agentCliRolledBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'已回滚 Antigravity 至上一版本'**
+  String get agentCliRolledBack;
+
+  /// No description provided for @agentCliRollbackFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'回滚失败：{error}'**
+  String agentCliRollbackFailed(String error);
+
+  /// No description provided for @agentCliCenterSheetTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'CLI 统一版本与更新中心'**
+  String get agentCliCenterSheetTitle;
+
+  /// No description provided for @agentCliCheckRemote.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查远端最新版'**
+  String get agentCliCheckRemote;
+
+  /// No description provided for @agentCliStatusUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'未能获取 CLI 版本状态'**
+  String get agentCliStatusUnavailable;
+
+  /// No description provided for @agentCliLockTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'锁定 Antigravity 自动更新'**
+  String get agentCliLockTitle;
+
+  /// No description provided for @agentCliLockSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'持久化注入 AGY_CLI_DISABLE_AUTO_UPDATE=1，仅在手动点击更新时升级'**
+  String get agentCliLockSubtitle;
+
+  /// No description provided for @agentCliChecking.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查中…'**
+  String get agentCliChecking;
+
+  /// No description provided for @agentCliCheckAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查全部新版'**
+  String get agentCliCheckAll;
+
+  /// No description provided for @agentCliUpdateAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'一键全部更新'**
+  String get agentCliUpdateAll;
+
+  /// No description provided for @agentCliRollbackButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'回滚 Antigravity 至上一备份版本 ({version})'**
+  String agentCliRollbackButton(String version);
+
+  /// No description provided for @agentCliNotInstalled.
+  ///
+  /// In zh, this message translates to:
+  /// **'未安装'**
+  String get agentCliNotInstalled;
+
+  /// No description provided for @agentCliInstalledFallback.
+  ///
+  /// In zh, this message translates to:
+  /// **'已安装'**
+  String get agentCliInstalledFallback;
+
+  /// No description provided for @agentCliCurrentVersion.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前 {version}'**
+  String agentCliCurrentVersion(String version);
+
+  /// No description provided for @agentCliUpdateAvailableTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'可更新 → {version}'**
+  String agentCliUpdateAvailableTo(String version);
+
+  /// No description provided for @agentCliUpToDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'已是最新'**
+  String get agentCliUpToDate;
+
+  /// No description provided for @agentCliUpdatingItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'更新中…'**
+  String get agentCliUpdatingItem;
+
+  /// No description provided for @agentCliInstall.
+  ///
+  /// In zh, this message translates to:
+  /// **'安装'**
+  String get agentCliInstall;
+
+  /// No description provided for @agentCliReinstall.
+  ///
+  /// In zh, this message translates to:
+  /// **'重装/升级'**
+  String get agentCliReinstall;
+
   /// No description provided for @channelOfficial.
   ///
   /// In zh, this message translates to:

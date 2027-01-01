@@ -68,7 +68,7 @@ Future<void> showAgentUsageLedgerSheet(BuildContext context) => showAppSheet<voi
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SheetTitleBar('全 Agent 用量统计'),
+          SheetTitleBar(sheet.l10n.agentsUsageStatsTitle),
           AgentUsageLedgerCard(inset: SheetTitleBar.inset, showSectionHeader: false),
         ],
       ),
@@ -105,8 +105,8 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
     final ok = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: const Text('清空累计用量统计'),
-        content: const Text('将清零本机持久化记录的今日、近 7 天及历史多 Agent 用量统计，不影响对话记录与任何 Agent 配置。'),
+        title: Text(l10n.agentUsageLedgerClearTitle),
+        content: Text(l10n.agentUsageLedgerClearBody),
         actions: [
           TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
           FilledButton(
@@ -115,7 +115,7 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
               foregroundColor: DshColors.of(dialog).onDanger,
             ),
             onPressed: () => Navigator.pop(dialog, true),
-            child: const Text('清空'),
+            child: Text(l10n.agentUsageLedgerCleared),
           ),
         ],
       ),
@@ -131,7 +131,7 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
       ref.invalidate(agentUsageStatsProvider);
     } catch (err) {
       if (mounted) {
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text('清空失败：$err')));
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(l10n.agentUsageLedgerClearFailed('$err'))));
       }
     } finally {
       if (mounted) setState(() => _resetting = false);
@@ -140,6 +140,7 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dsh = DshColors.of(context);
@@ -159,17 +160,17 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
               children: [
                 Expanded(
                   child: Text(
-                    '全 Agent 累计统计',
+                    l10n.agentUsageLedgerTitle,
                     style: theme.textTheme.labelMedium?.copyWith(color: dsh.textTertiary),
                   ),
                 ),
                 _TinyIconAction(
-                  tooltip: '刷新统计',
+                  tooltip: l10n.agentUsageLedgerRefresh,
                   icon: AppIcons.refresh,
                   onTap: _refresh,
                 ),
                 _TinyIconAction(
-                  tooltip: '清空统计',
+                  tooltip: l10n.agentUsageLedgerClearTooltip,
                   icon: AppIcons.delete,
                   onTap: _resetting ? null : () => unawaited(_confirmReset()),
                 ),
@@ -192,7 +193,7 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
                         child: CircularProgressIndicator(strokeWidth: 2, color: scheme.primary),
                       ),
                       const SizedBox(width: 10),
-                      Text('正在加载用量账本…', style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary)),
+                      Text(l10n.agentUsageLedgerLoading, style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary)),
                     ],
                   ),
                 ),
@@ -200,17 +201,17 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
                   children: [
                     Expanded(
                       child: Text(
-                        '读取用量统计失败：$err',
+                        l10n.agentUsageLedgerLoadFailed('$err'),
                         style: theme.textTheme.bodySmall?.copyWith(color: dsh.danger),
                       ),
                     ),
-                    TextButton(onPressed: _refresh, child: const Text('重试')),
+                    TextButton(onPressed: _refresh, child: Text(l10n.commonRetry)),
                   ],
                 ),
                 data: (stats) {
                   if (stats == null) {
                     return Text(
-                      '当前宿主暂未启用持久用量账本（重启引擎或更新宿主后自动记录）。',
+                      l10n.agentUsageLedgerUnavailable,
                       style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
                     );
                   }
@@ -222,16 +223,16 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
                   final speed = speedFigure(bucket.tokensPerSec);
                   final costText = _formatCostMap(bucket.cost);
                   final notes = [
-                    '${bucket.turns} 轮',
-                    '${bucket.steps} 步',
-                    if (bucket.changedFiles > 0) '改动 ${bucket.changedFiles} 文件',
-                    if (bucket.cacheHitRate case final rate?) '缓存命中 ${formatPercent(rate)}',
-                    if (bucket.reasoning > 0) '思考 ${formatTokens(bucket.reasoning)}',
-                    if (costText.isNotEmpty) '花费 $costText',
+                    l10n.agentUsageLedgerTurns(bucket.turns),
+                    l10n.agentUsageLedgerSteps(bucket.steps),
+                    if (bucket.changedFiles > 0) l10n.agentUsageLedgerChangedFiles(bucket.changedFiles),
+                    if (bucket.cacheHitRate case final rate?) l10n.agentUsageLedgerCacheHit(formatPercent(rate)),
+                    if (bucket.reasoning > 0) l10n.agentUsageLedgerReasoning(formatTokens(bucket.reasoning)),
+                    if (costText.isNotEmpty) l10n.agentUsageLedgerCost(costText),
                     if (bucket.estimatedTurns > 0 && bucket.exactTurns == 0)
-                      '本地校准估算'
+                      l10n.agentUsageLedgerLocalEstimate
                     else if (bucket.estimatedTurns > 0)
-                      '含 ${bucket.estimatedTurns} 轮估算',
+                      l10n.agentUsageLedgerEstimatedTurns(bucket.estimatedTurns),
                   ];
                   final maxAgentTokens = agentRows.fold<int>(
                     0,
@@ -248,10 +249,10 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
                             child: SegmentedPill<_UsagePeriod>(
                               key: const ValueKey('usage-ledger-period'),
                               height: 34,
-                              segments: const [
-                                PillSegment(_UsagePeriod.today, '今日'),
-                                PillSegment(_UsagePeriod.last7d, '近 7 天'),
-                                PillSegment(_UsagePeriod.allTime, '累计'),
+                              segments: [
+                                PillSegment(_UsagePeriod.today, l10n.agentUsagePeriodToday),
+                                PillSegment(_UsagePeriod.last7d, l10n.agentUsagePeriodLast7d),
+                                PillSegment(_UsagePeriod.allTime, l10n.agentUsagePeriodAllTime),
                               ],
                               selected: _period,
                               onChanged: (next) {
@@ -262,9 +263,9 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
                           ),
                           if (!widget.showSectionHeader) ...[
                             const SizedBox(width: 6),
-                            _TinyIconAction(tooltip: '刷新统计', icon: AppIcons.refresh, onTap: _refresh),
+                            _TinyIconAction(tooltip: l10n.agentUsageLedgerRefresh, icon: AppIcons.refresh, onTap: _refresh),
                             _TinyIconAction(
-                              tooltip: '清空统计',
+                              tooltip: l10n.agentUsageLedgerClearTooltip,
                               icon: AppIcons.delete,
                               onTap: _resetting ? null : () => unawaited(_confirmReset()),
                             ),
@@ -277,18 +278,18 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
                           padding: const EdgeInsets.symmetric(vertical: 8),
                           child: Text(
                             _period == _UsagePeriod.today
-                                ? '今日暂无对话用量记录，完成任意一轮 Agent 对话后自动累计。'
-                                : '暂无用量记录，完成任意一轮 Agent 对话后自动统计。',
+                                ? l10n.agentUsageTodayEmpty
+                                : l10n.agentUsageEmpty,
                             style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
                           ),
                         )
                       else ...[
                         Row(
                           children: [
-                            Expanded(child: _LedgerStat(label: '总 Token', value: formatTokens(bucket.total))),
-                            Expanded(child: _LedgerStat(label: '累计输入', value: formatTokens(bucket.billedInput))),
-                            Expanded(child: _LedgerStat(label: '输出', value: formatTokens(bucket.output))),
-                            Expanded(child: _LedgerStat(label: 'tokens/秒', value: speed ?? '—')),
+                            Expanded(child: _LedgerStat(label: l10n.agentUsageTotalTokens, value: formatTokens(bucket.total))),
+                            Expanded(child: _LedgerStat(label: l10n.agentUsageTotalInput, value: formatTokens(bucket.billedInput))),
+                            Expanded(child: _LedgerStat(label: l10n.agentUsageTotalOutput, value: formatTokens(bucket.output))),
+                            Expanded(child: _LedgerStat(label: l10n.agentUsagePerSecond, value: speed ?? '—')),
                           ],
                         ),
                         const SizedBox(height: 10),
@@ -299,7 +300,7 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
                         if (agentRows.isNotEmpty) ...[
                           const SizedBox(height: 14),
                           Text(
-                            '各 Agent 消耗',
+                            l10n.agentUsageByAgent,
                             style: theme.textTheme.labelMedium?.copyWith(color: dsh.textTertiary),
                           ),
                           const SizedBox(height: 8),
@@ -318,7 +319,7 @@ class _AgentUsageLedgerCardState extends ConsumerState<AgentUsageLedgerCard> {
                         if (_period == _UsagePeriod.allTime && stats.byModel.isNotEmpty) ...[
                           const SizedBox(height: 14),
                           Text(
-                            '常用模型',
+                            l10n.agentUsageTopModels,
                             style: theme.textTheme.labelMedium?.copyWith(color: dsh.textTertiary),
                           ),
                           const SizedBox(height: 6),
@@ -370,6 +371,7 @@ class _LedgerStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,18 +412,19 @@ class _AgentBreakdownRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dsh = DshColors.of(context);
     final speed = speedFigure(bucket.tokensPerSec);
     final meta = [
-      '${bucket.turns}轮',
-      if (bucket.steps > 0) '${bucket.steps}步',
-      if (bucket.changedFiles > 0) '${bucket.changedFiles}文件',
+      l10n.agentUsageRowTurns(bucket.turns),
+      if (bucket.steps > 0) l10n.agentUsageRowSteps(bucket.steps),
+      if (bucket.changedFiles > 0) l10n.agentUsageRowFiles(bucket.changedFiles),
       if (bucket.cacheHitRate case final rate?)
-        '缓存 ${formatPercent(rate)}'
+        l10n.agentUsageRowCacheRate(formatPercent(rate))
       else if (bucket.cacheRead > 0)
-        '缓存 ${formatTokens(bucket.cacheRead)}',
+        l10n.agentUsageRowCacheTokens(formatTokens(bucket.cacheRead)),
       if (speed != null) '$speed t/s',
     ].join(' · ');
     return Column(

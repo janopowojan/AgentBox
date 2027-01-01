@@ -2390,6 +2390,297 @@ class L10nZh extends L10n {
   String get agentStartupUnavailable => '当前未检测到，可保留或重新选择';
 
   @override
+  String agentsNewVersion(String version) {
+    return '新版 v$version';
+  }
+
+  @override
+  String get agentsCheckAllUpdates => '检查全部更新';
+
+  @override
+  String agentsCheckUpdatesFailed(String error) {
+    return '检查更新失败：$error';
+  }
+
+  @override
+  String agentsUpdatesFound(int count) {
+    return '发现 $count 个 Agent 有可更新版本';
+  }
+
+  @override
+  String get agentsAllUpToDate => '全部已安装的 Agent 均为最新';
+
+  @override
+  String get agentsContainerTerminal => '容器终端';
+
+  @override
+  String get agentsCliCenterTitle => 'CLI 统一版本与锁版中心';
+
+  @override
+  String get agentsCliCenterSubtitle => '批量检查/升级 agy / mcode / dsh / pi，控制 Antigravity 自动更新锁版与回滚';
+
+  @override
+  String get agentsUsageStatsTitle => '全 Agent 用量统计';
+
+  @override
+  String get agentsUsageStatsSubtitle => '查看今日 / 近 7 天 / 累计 Token、出字速度、步数与各 Agent 消耗分布';
+
+  @override
+  String get agentUsageLedgerTitle => '全 Agent 累计统计';
+
+  @override
+  String get agentUsageLedgerClearTitle => '清空累计用量统计';
+
+  @override
+  String get agentUsageLedgerClearBody => '将清零本机持久化记录的今日、近 7 天及历史多 Agent 用量统计，不影响对话记录与任何 Agent 配置。';
+
+  @override
+  String get agentUsageLedgerCleared => '清空';
+
+  @override
+  String agentUsageLedgerClearFailed(String error) {
+    return '清空失败：$error';
+  }
+
+  @override
+  String get agentUsageLedgerRefresh => '刷新统计';
+
+  @override
+  String get agentUsageLedgerClearTooltip => '清空统计';
+
+  @override
+  String get agentUsageLedgerLoading => '正在加载用量账本…';
+
+  @override
+  String agentUsageLedgerLoadFailed(String error) {
+    return '读取用量统计失败：$error';
+  }
+
+  @override
+  String get agentUsageLedgerUnavailable => '当前宿主暂未启用持久用量账本（重启引擎或更新宿主后自动记录）。';
+
+  @override
+  String agentUsageLedgerTurns(int turns) {
+    return '$turns 轮';
+  }
+
+  @override
+  String agentUsageLedgerSteps(int steps) {
+    return '$steps 步';
+  }
+
+  @override
+  String agentUsageLedgerChangedFiles(int count) {
+    return '改动 $count 文件';
+  }
+
+  @override
+  String agentUsageLedgerCacheHit(String rate) {
+    return '缓存命中 $rate';
+  }
+
+  @override
+  String agentUsageLedgerReasoning(String tokens) {
+    return '思考 $tokens';
+  }
+
+  @override
+  String agentUsageLedgerCost(String cost) {
+    return '花费 $cost';
+  }
+
+  @override
+  String get agentUsageLedgerLocalEstimate => '本地校准估算';
+
+  @override
+  String agentUsageLedgerEstimatedTurns(int count) {
+    return '含 $count 轮估算';
+  }
+
+  @override
+  String get agentUsagePeriodToday => '今日';
+
+  @override
+  String get agentUsagePeriodLast7d => '近 7 天';
+
+  @override
+  String get agentUsagePeriodAllTime => '累计';
+
+  @override
+  String get agentUsageTodayEmpty => '今日暂无对话用量记录，完成任意一轮 Agent 对话后自动累计。';
+
+  @override
+  String get agentUsageEmpty => '暂无用量记录，完成任意一轮 Agent 对话后自动统计。';
+
+  @override
+  String get agentUsageTotalTokens => '总 Token';
+
+  @override
+  String get agentUsageTotalInput => '累计输入';
+
+  @override
+  String get agentUsageTotalOutput => '输出';
+
+  @override
+  String get agentUsagePerSecond => 'tokens/秒';
+
+  @override
+  String get agentUsageByAgent => '各 Agent 消耗';
+
+  @override
+  String get agentUsageTopModels => '常用模型';
+
+  @override
+  String agentUsageRowTurns(int turns) {
+    return '$turns轮';
+  }
+
+  @override
+  String agentUsageRowSteps(int steps) {
+    return '$steps步';
+  }
+
+  @override
+  String agentUsageRowFiles(int count) {
+    return '$count文件';
+  }
+
+  @override
+  String agentUsageRowCacheRate(String rate) {
+    return '缓存 $rate';
+  }
+
+  @override
+  String agentUsageRowCacheTokens(String tokens) {
+    return '缓存 $tokens';
+  }
+
+  @override
+  String get agentCliNotConnected => '当前未连接到容器';
+
+  @override
+  String agentCliLoadFailed(String error) {
+    return '获取版本失败：$error';
+  }
+
+  @override
+  String get agentCliLockOn => '已开启 Antigravity 锁版（AGY_CLI_DISABLE_AUTO_UPDATE=1），防止静默自动更新导致不兼容';
+
+  @override
+  String get agentCliLockOff => '已允许 Antigravity 按需自动更新';
+
+  @override
+  String agentCliLockFailed(String error) {
+    return '设置锁版失败：$error';
+  }
+
+  @override
+  String get agentCliUpdatingAll => '正在批量更新全部 4 个核心 CLI，请稍候…';
+
+  @override
+  String agentCliUpdating(String agent) {
+    return '正在更新 $agent，请稍候…';
+  }
+
+  @override
+  String get agentCliUpdateDone => '更新完成（Antigravity 更新前已自动保留 .old 备份）';
+
+  @override
+  String agentCliPartialFailed(String detail) {
+    return '部分更新失败：$detail';
+  }
+
+  @override
+  String get agentCliCheckNetwork => '请检查网络';
+
+  @override
+  String agentCliUpdateFailed(String error) {
+    return '更新失败：$error';
+  }
+
+  @override
+  String get agentCliRollbackTitle => '回滚 Antigravity CLI？';
+
+  @override
+  String agentCliRollbackBody(String version) {
+    return '将把 /usr/local/bin/agy 恢复为上一次更新前备份的版本（$version）。';
+  }
+
+  @override
+  String get agentCliRollbackOldVersion => '旧版本';
+
+  @override
+  String get agentCliRollbackNow => '立即回滚';
+
+  @override
+  String get agentCliRollingBack => '正在回滚 Antigravity…';
+
+  @override
+  String get agentCliRolledBack => '已回滚 Antigravity 至上一版本';
+
+  @override
+  String agentCliRollbackFailed(String error) {
+    return '回滚失败：$error';
+  }
+
+  @override
+  String get agentCliCenterSheetTitle => 'CLI 统一版本与更新中心';
+
+  @override
+  String get agentCliCheckRemote => '检查远端最新版';
+
+  @override
+  String get agentCliStatusUnavailable => '未能获取 CLI 版本状态';
+
+  @override
+  String get agentCliLockTitle => '锁定 Antigravity 自动更新';
+
+  @override
+  String get agentCliLockSubtitle => '持久化注入 AGY_CLI_DISABLE_AUTO_UPDATE=1，仅在手动点击更新时升级';
+
+  @override
+  String get agentCliChecking => '检查中…';
+
+  @override
+  String get agentCliCheckAll => '检查全部新版';
+
+  @override
+  String get agentCliUpdateAll => '一键全部更新';
+
+  @override
+  String agentCliRollbackButton(String version) {
+    return '回滚 Antigravity 至上一备份版本 ($version)';
+  }
+
+  @override
+  String get agentCliNotInstalled => '未安装';
+
+  @override
+  String get agentCliInstalledFallback => '已安装';
+
+  @override
+  String agentCliCurrentVersion(String version) {
+    return '当前 $version';
+  }
+
+  @override
+  String agentCliUpdateAvailableTo(String version) {
+    return '可更新 → $version';
+  }
+
+  @override
+  String get agentCliUpToDate => '已是最新';
+
+  @override
+  String get agentCliUpdatingItem => '更新中…';
+
+  @override
+  String get agentCliInstall => '安装';
+
+  @override
+  String get agentCliReinstall => '重装/升级';
+
+  @override
   String get channelOfficial => '官方登录';
 
   @override

@@ -2390,6 +2390,297 @@ class L10nKo extends L10n {
   String get agentStartupUnavailable => '현재 감지되지 않음';
 
   @override
+  String agentsNewVersion(String version) {
+    return 'v$version 사용 가능';
+  }
+
+  @override
+  String get agentsCheckAllUpdates => '모두 업데이트 확인';
+
+  @override
+  String agentsCheckUpdatesFailed(String error) {
+    return '업데이트 확인 실패: $error';
+  }
+
+  @override
+  String agentsUpdatesFound(int count) {
+    return '업데이트 가능한 Agent $count개';
+  }
+
+  @override
+  String get agentsAllUpToDate => '설치된 모든 Agent가 최신입니다';
+
+  @override
+  String get agentsContainerTerminal => '컨테이너 터미널';
+
+  @override
+  String get agentsCliCenterTitle => 'CLI 버전 및 잠금 센터';
+
+  @override
+  String get agentsCliCenterSubtitle => 'agy / mcode / dsh / pi 일괄 확인/업그레이드, Antigravity 자동 업데이트 잠금 및 롤백 제어';
+
+  @override
+  String get agentsUsageStatsTitle => '전체 Agent 사용량 통계';
+
+  @override
+  String get agentsUsageStatsSubtitle => '오늘 / 최근 7일 / 누적 토큰, 출력 속도, 단계, Agent별 사용량 확인';
+
+  @override
+  String get agentUsageLedgerTitle => '전체 Agent 누적 통계';
+
+  @override
+  String get agentUsageLedgerClearTitle => '누적 사용량 통계 지우기';
+
+  @override
+  String get agentUsageLedgerClearBody => '이 기기에 저장된 오늘·최근 7일·과거의 다중 Agent 사용량 통계를 모두 지웁니다. 대화 기록과 Agent 설정에는 영향이 없습니다.';
+
+  @override
+  String get agentUsageLedgerCleared => '지우기';
+
+  @override
+  String agentUsageLedgerClearFailed(String error) {
+    return '지우기 실패: $error';
+  }
+
+  @override
+  String get agentUsageLedgerRefresh => '통계 새로고침';
+
+  @override
+  String get agentUsageLedgerClearTooltip => '통계 지우기';
+
+  @override
+  String get agentUsageLedgerLoading => '사용량 장부 로딩 중…';
+
+  @override
+  String agentUsageLedgerLoadFailed(String error) {
+    return '사용량 통계 읽기 실패: $error';
+  }
+
+  @override
+  String get agentUsageLedgerUnavailable => '이 호스트에서는 영속 사용량 장부가 아직 활성화되지 않았습니다(엔진 재시작 또는 호스트 업데이트 후 자동 기록됩니다).';
+
+  @override
+  String agentUsageLedgerTurns(int turns) {
+    return '$turns턴';
+  }
+
+  @override
+  String agentUsageLedgerSteps(int steps) {
+    return '$steps단계';
+  }
+
+  @override
+  String agentUsageLedgerChangedFiles(int count) {
+    return '변경 $count파일';
+  }
+
+  @override
+  String agentUsageLedgerCacheHit(String rate) {
+    return '캐시 적중 $rate';
+  }
+
+  @override
+  String agentUsageLedgerReasoning(String tokens) {
+    return '추론 $tokens';
+  }
+
+  @override
+  String agentUsageLedgerCost(String cost) {
+    return '비용 $cost';
+  }
+
+  @override
+  String get agentUsageLedgerLocalEstimate => '로컬 보정 추정';
+
+  @override
+  String agentUsageLedgerEstimatedTurns(int count) {
+    return '추정 턴 $count개 포함';
+  }
+
+  @override
+  String get agentUsagePeriodToday => '오늘';
+
+  @override
+  String get agentUsagePeriodLast7d => '최근 7일';
+
+  @override
+  String get agentUsagePeriodAllTime => '누적';
+
+  @override
+  String get agentUsageTodayEmpty => '오늘 사용량 기록이 아직 없습니다. Agent 대화를 한 턴 이상 완료하면 자동으로 누적됩니다.';
+
+  @override
+  String get agentUsageEmpty => '사용량 기록이 아직 없습니다. Agent 대화를 한 턴 이상 완료하면 자동으로 통계가 시작됩니다.';
+
+  @override
+  String get agentUsageTotalTokens => '총 토큰';
+
+  @override
+  String get agentUsageTotalInput => '누적 입력';
+
+  @override
+  String get agentUsageTotalOutput => '출력';
+
+  @override
+  String get agentUsagePerSecond => '토큰/초';
+
+  @override
+  String get agentUsageByAgent => 'Agent별 사용량';
+
+  @override
+  String get agentUsageTopModels => '자주 쓰는 모델';
+
+  @override
+  String agentUsageRowTurns(int turns) {
+    return '$turns턴';
+  }
+
+  @override
+  String agentUsageRowSteps(int steps) {
+    return '$steps단계';
+  }
+
+  @override
+  String agentUsageRowFiles(int count) {
+    return '$count파일';
+  }
+
+  @override
+  String agentUsageRowCacheRate(String rate) {
+    return '캐시 $rate';
+  }
+
+  @override
+  String agentUsageRowCacheTokens(String tokens) {
+    return '캐시 $tokens';
+  }
+
+  @override
+  String get agentCliNotConnected => '컨테이너에 연결되지 않았습니다';
+
+  @override
+  String agentCliLoadFailed(String error) {
+    return '버전 가져오기 실패: $error';
+  }
+
+  @override
+  String get agentCliLockOn => 'Antigravity 업데이트 잠금이 켜졌습니다(AGY_CLI_DISABLE_AUTO_UPDATE=1). 조용한 자동 업데이트로 호환성이 깨지는 것을 방지합니다';
+
+  @override
+  String get agentCliLockOff => 'Antigravity가 필요할 때 자동 업데이트하도록 허용했습니다';
+
+  @override
+  String agentCliLockFailed(String error) {
+    return '업데이트 잠금 설정 실패: $error';
+  }
+
+  @override
+  String get agentCliUpdatingAll => '핵심 CLI 4개를 일괄 업데이트 중입니다…';
+
+  @override
+  String agentCliUpdating(String agent) {
+    return '$agent 업데이트 중입니다…';
+  }
+
+  @override
+  String get agentCliUpdateDone => '업데이트 완료(업데이트 전 Antigravity의 .old 백업이 자동으로 보관되었습니다)';
+
+  @override
+  String agentCliPartialFailed(String detail) {
+    return '일부 업데이트 실패: $detail';
+  }
+
+  @override
+  String get agentCliCheckNetwork => '네트워크를 확인하세요';
+
+  @override
+  String agentCliUpdateFailed(String error) {
+    return '업데이트 실패: $error';
+  }
+
+  @override
+  String get agentCliRollbackTitle => 'Antigravity CLI를 롤백할까요?';
+
+  @override
+  String agentCliRollbackBody(String version) {
+    return '/usr/local/bin/agy를 마지막 업데이트 전에 백업된 버전($version)으로 복원합니다.';
+  }
+
+  @override
+  String get agentCliRollbackOldVersion => '이전 버전';
+
+  @override
+  String get agentCliRollbackNow => '지금 롤백';
+
+  @override
+  String get agentCliRollingBack => 'Antigravity 롤백 중입니다…';
+
+  @override
+  String get agentCliRolledBack => 'Antigravity를 이전 버전으로 롤백했습니다';
+
+  @override
+  String agentCliRollbackFailed(String error) {
+    return '롤백 실패: $error';
+  }
+
+  @override
+  String get agentCliCenterSheetTitle => 'CLI 버전 및 업데이트 센터';
+
+  @override
+  String get agentCliCheckRemote => '원격 최신 버전 확인';
+
+  @override
+  String get agentCliStatusUnavailable => 'CLI 버전 상태를 가져오지 못했습니다';
+
+  @override
+  String get agentCliLockTitle => 'Antigravity 자동 업데이트 잠금';
+
+  @override
+  String get agentCliLockSubtitle => 'AGY_CLI_DISABLE_AUTO_UPDATE=1을 영속적으로 주입하여 수동으로 업데이트를 눌렀을 때만 업그레이드합니다';
+
+  @override
+  String get agentCliChecking => '확인 중입니다…';
+
+  @override
+  String get agentCliCheckAll => '모두 새 버전 확인';
+
+  @override
+  String get agentCliUpdateAll => '전부 원탭 업데이트';
+
+  @override
+  String agentCliRollbackButton(String version) {
+    return 'Antigravity를 이전 백업($version)으로 롤백';
+  }
+
+  @override
+  String get agentCliNotInstalled => '설치되지 않음';
+
+  @override
+  String get agentCliInstalledFallback => '설치됨';
+
+  @override
+  String agentCliCurrentVersion(String version) {
+    return '현재 $version';
+  }
+
+  @override
+  String agentCliUpdateAvailableTo(String version) {
+    return '업데이트 가능 → $version';
+  }
+
+  @override
+  String get agentCliUpToDate => '최신입니다';
+
+  @override
+  String get agentCliUpdatingItem => '업데이트 중…';
+
+  @override
+  String get agentCliInstall => '설치';
+
+  @override
+  String get agentCliReinstall => '재설치/업그레이드';
+
+  @override
   String get channelOfficial => '공식 로그인';
 
   @override
